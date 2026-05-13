@@ -1,0 +1,185 @@
+# 🛡️ FraudGuard – Financial Fraud Detection, Prevention & Refund Support System
+**Kampala International University | Diploma in Information Technology | January 2026**
+
+---
+
+## 👥 Project Team
+| Name | Reg No |
+|---|---|
+| Anyanzo Job Mark | 2024-08-28834 |
+| Manana Joel | 2024-08-31349 |
+| Namukisa Katusabe | — |
+| Nakuya Melissa Bitiibwa | 2024-08-28524 |
+
+---
+
+## 📁 Project Structure
+
+```
+fraudguard/
+├── index.php                  ← Login / Registration page
+├── dashboard.php              ← Customer dashboard
+├── transactions.php           ← Transaction history (customer + admin)
+├── refunds.php                ← Customer refund cases
+├── notifications.php          ← Notifications (all users)
+├── admin_dashboard.php        ← Admin overview + charts
+├── admin_alerts.php           ← Fraud alerts management
+├── admin_cases.php            ← Refund case review & approval
+├── admin_users.php            ← User management (suspend/lock/activate)
+├── admin_transactions.php     ← Admin transaction list (redirects)
+│
+├── css/
+│   └── style.css              ← Shared stylesheet
+│
+├── php/
+│   ├── config.php             ← Database connection + helpers
+│   ├── auth.php               ← Login / Register / Logout
+│   ├── fraud_engine.php       ← Fraud Detection Engine (5 rule checks)
+│   ├── transaction.php        ← Transfer processing + fraud scoring
+│   ├── refund.php             ← Refund case submission + admin updates
+│   └── analytics.php         ← Dashboard stats, charts, alert data
+│
+└── sql/
+    └── fraudguard.sql         ← Full database schema + seed data
+```
+
+---
+
+## ⚙️ Installation Instructions
+
+### Requirements
+- **XAMPP** (recommended) or any PHP+MySQL stack
+- PHP 8.0+
+- MySQL 5.7+ or MariaDB
+- Web Browser (Chrome/Firefox recommended)
+
+---
+
+### Step 1 – Copy Files
+Copy the entire `fraudguard/` folder into your web server root:
+
+- **XAMPP (Windows):** `C:\xampp\htdocs\fraudguard\`
+- **XAMPP (Linux/Mac):** `/opt/lampp/htdocs/fraudguard/`
+- **WAMP:** `C:\wamp64\www\fraudguard\`
+
+---
+
+### Step 2 – Create the Database
+1. Open your browser and go to: `http://localhost/phpmyadmin`
+2. Click **New** and create a database named: `fraudguard_db`
+3. Click the new database → click **Import** tab
+4. Choose file: `fraudguard/sql/fraudguard.sql`
+5. Click **Go** to import all tables and seed data
+
+---
+
+### Step 3 – Configure Database (if needed)
+Open `fraudguard/php/config.php` and update if your MySQL settings differ:
+
+```php
+define('DB_HOST', 'localhost');
+define('DB_USER', 'root');      // your MySQL username
+define('DB_PASS', '');          // your MySQL password (blank for XAMPP default)
+define('DB_NAME', 'fraudguard_db');
+```
+
+---
+
+### Step 4 – Start the System
+1. Start **Apache** and **MySQL** in XAMPP Control Panel
+2. Open your browser and visit: `http://localhost/fraudguard/`
+
+---
+
+## 🔑 Demo Login Credentials
+
+| Role | Email | Password |
+|---|---|---|
+| **Admin** | admin@fraudguard.ug | password123 |
+| **Fraud Officer** | officer@fraudguard.ug | password123 |
+| **Customer (Joel)** | joel@example.com | password123 |
+| **Customer (Melissa)** | melissa@example.com | password123 |
+
+---
+
+## 🧠 System Modules
+
+### 1. Fraud Detection Engine (`php/fraud_engine.php`)
+Automatically scores every transaction (0–100) using 5 rules:
+
+| Rule | Trigger | Score Added |
+|---|---|---|
+| Unusual Amount | Amount > UGX 20M → block; > 5M → alert | +20–40 |
+| High Frequency | >5 transactions in 10 minutes | +30 |
+| Location Change | Transaction from outside Uganda | +25 |
+| Unusual Hour | Transaction between midnight–5 AM | +10 |
+| Device Change | New/unrecognised device | +15 |
+
+**Actions based on score:**
+- `0–34` → Allow ✅
+- `35–59` → Alert (allow but notify) ⚠️
+- `60–79` → Flag (hold for review) 🟠
+- `80–100` → Block ❌
+
+---
+
+### 2. Fraud Prevention
+- Automatic account alerts via notification system
+- Transaction blocking for critical fraud scores
+- Funds held for flagged transactions pending review
+
+### 3. Refund Support
+- Customers submit cases with transaction reference
+- Priority auto-assigned (Low/Medium/High) based on amount
+- Admin reviews, approves/rejects, and processes refunds
+- Refunded amounts are automatically credited to the account
+- Email notifications sent at each case status update
+
+### 4. Admin Dashboard
+- Real-time statistics (transactions, alerts, open cases)
+- 7-day transaction volume bar chart
+- Fraud alert type doughnut chart
+- User management (activate/suspend/lock accounts)
+
+---
+
+## 🔐 Security Features
+- Passwords hashed with `password_hash()` (bcrypt)
+- PDO prepared statements (SQL injection protection)
+- `htmlspecialchars()` sanitization on all output
+- Session-based authentication with role checks
+- Audit logs for all critical actions
+
+---
+
+## 📊 Database Tables
+| Table | Purpose |
+|---|---|
+| `users` | User accounts, roles, balances |
+| `transactions` | All financial transactions with fraud scores |
+| `fraud_alerts` | Alerts generated by the detection engine |
+| `refund_cases` | Customer fraud reports and refund requests |
+| `fraud_rules` | Configurable fraud detection rule thresholds |
+| `notifications` | In-app notifications for users and admins |
+| `audit_logs` | System activity trail |
+
+---
+
+## 🛠️ Technologies Used
+| Layer | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript (ES6+) |
+| Backend | PHP 8 |
+| Database | MySQL |
+| Charts | Chart.js 4.4 |
+| Fonts | Google Fonts (Space Grotesk, Syne) |
+| Architecture | MVC-inspired, RESTful PHP API endpoints |
+
+---
+
+## 📞 Support
+For issues, review the PHP error logs in XAMPP or enable error display by adding this to the top of `config.php`:
+```php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+```
